@@ -22,19 +22,20 @@ $zap = "SELECT * FROM dane";
 
 $wynik = mysqli_query($conn, $zap);
 
-echo "<table><tr><th>Imie</th><th>Nazwisko</th><th>Wiek</th></tr>";
+echo "<table><tr><th>Imie</th><th>Nazwisko</th><th>Wiek</th><th>Usuń</th><th>Edycja</th></tr>";
 
 while($osoby = mysqli_fetch_array($wynik)){
-
+    $id = $osoby['id'];
     $imie = $osoby['imie'];
     $nazwisko = $osoby['nazwisko'];
     $wiek = $osoby['wiek'];
 
-    echo "<tr><td>$imie</td><td>$nazwisko</td><td>$wiek</td><tr>";
+    echo "<tr><td>$imie</td><td>$nazwisko</td><td>$wiek</td><td><a href='usun.php?id=$id'>usuń</a></td><td><a href='edycja.php?id=$id'>edycja</a></td><tr>";
 }
 
 echo "</table>";
 
+mysqli_close($conn);
 ?>
 
 
